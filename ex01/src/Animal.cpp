@@ -6,36 +6,36 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 16:43:08 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/11/18 01:58:29 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/02/20 00:43:28 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/Animal.hpp"
 
 Animal::Animal() : _type("Default") {
-	std::cout << "Animal default constructor called" << std::endl;
+	std::cout << "Animal: Default constructor called" << std::endl;
 }
 
 Animal::Animal(std::string type) : _type(type) {
-	std::cout << "Animal constructor called" << std::endl;
+	std::cout << "Animal: Parameterized constructor called" << std::endl;
 }
 
 Animal::Animal(const Animal &other) : _type(other._type) {
-	std::cout << "Animal copy constructor called\n";
+	std::cout << "Animal: Copy constructor called\n";
 }
 
 Animal &Animal::operator=(const Animal &other) {
 	_type = other._type;
-	std::cout << "Animal copy assignemt contructor called" << std::endl;
+	std::cout << "Animal: Copy assignemt contructor called" << std::endl;
 	return (*this);
 }
 
 Animal::~Animal() {
-	std::cout << "Animal desconstructor called\n";
+	std::cout << "Animal: Destructor called\n";
 }
 
 void	Animal::makeSound() const {
-	std::cout << "Animal could make several sounds" << std::endl;
+	std::cout << "Animal: Could make several sounds" << std::endl;
 }
 
 std::string		Animal::getType() const {

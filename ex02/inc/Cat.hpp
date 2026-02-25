@@ -6,17 +6,17 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 16:41:48 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/11/18 02:30:57 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/02/25 11:20:19 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CAT_HPP
 # define CAT_HPP
 
-# include "AAnimal.hpp"
+# include "Animal.hpp"
 # include "Brain.hpp"
 
-class Cat : public AAnimal {
+class Cat : public Animal {
 	private:
 		Brain	*_OwnBrain;
 	public:

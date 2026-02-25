@@ -6,7 +6,7 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 16:31:06 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/11/03 16:52:39 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/02/20 00:40:11 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 class Animal {
 	protected:
 		std::string _type;
-
 	public:
 		Animal();
 		Animal(std::string type);

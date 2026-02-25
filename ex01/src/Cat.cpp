@@ -6,7 +6,7 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 16:42:57 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/11/18 02:17:38 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/02/25 10:25:34 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,32 +14,34 @@
 
 Cat::Cat() : Animal() {
 	_type = "Cat";
-	std::cout << "Cat default constructor called" << std::endl;
+	std::cout << "Cat: Default constructor called" << std::endl;
 	_OwnBrain = new Brain();
 }
 
 Cat::Cat(std::string type) : Animal(type) {
 	_type = type;
-	std::cout << "Cat constructor called" << std::endl;
+	std::cout << "Cat: Parameterized constructor called" << std::endl;
 	_OwnBrain = new Brain();
 }
 
 Cat::Cat(const Cat &other) : Animal(other) {
-	std::cout << "Cat copy constructor called" << std::endl;
+	std::cout << "Cat: Copy constructor called" << std::endl;
 	_OwnBrain = new Brain(*(other._OwnBrain));
 }
 
 Cat &Cat::operator=(const Cat &other) {
-	std::cout << "Cat copy assignment constructor called" << std::endl;
-	_type = other._type;
-	delete _OwnBrain;
-	_OwnBrain = new Brain(*(other._OwnBrain));
+	std::cout << "Cat: Copy assignment constructor called" << std::endl;
+	if (this != &other) {
+		Animal::operator=(other);
+		delete _OwnBrain;
+		_OwnBrain = new Brain(*(other._OwnBrain));
+	}
 	return (*this);
 }
 
 Cat::~Cat() {
 	delete _OwnBrain;
-	std::cout << "Cat deconstructor called" << std::endl;
+	std::cout << "Cat: destructor called" << std::endl;
 }
 
 void	Cat::makeSound() const {

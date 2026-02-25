@@ -6,17 +6,17 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 16:32:26 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/11/18 02:31:20 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/02/25 11:20:17 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef DOG_HPP
 # define DOG_HPP
 
-# include "AAnimal.hpp"
+# include "Animal.hpp"
 # include "Brain.hpp"
 
-class Dog : public AAnimal {
+class Dog : public Animal {
 	private:
 		Brain	*_OwnBrain;
 	public:

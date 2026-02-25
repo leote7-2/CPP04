@@ -6,104 +6,37 @@
 /*   By: joaoleote <joaoleote@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 02:38:59 by joaoleote         #+#    #+#             */
-/*   Updated: 2025/11/18 02:39:04 by joaoleote        ###   ########.fr       */
+/*   Updated: 2026/02/25 11:30:35 by joaoleote        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <string>
+#include "../inc/Cat.hpp"
+#include "../inc/Dog.hpp"
 #include <iostream>
-#include <fstream>
-#include "AAnimal.hpp"
-#include "Dog.hpp"
-#include "Cat.hpp"
 
-int main()
-{
-	/*
-	{
-		std::cout << "\033[33m" << "Animal class should not be instantiable\n"<< "\033[0m";
-		AAnimal not_allowed;
-	}
-	*/
-	std::cout << std::endl;
+int main() {
+	std::cout << "========== TEST ABSTRACT ANIMAL ==========\n";
 
-	{
-		std::cout << "\033[33m" << "From PDF array test\n"<< "\033[0m";
-		AAnimal* animal_arr[5];
+/*     Animal a; */
 
-		int i = 0;
-		while (i < 5)
-		{
-			if (i % 2 == 0)
-				animal_arr[i] = new Dog();
-			else
-				animal_arr[i] = new Cat();
-			i++;
-		}
+	Cat myCat;
+	Dog myDog;
 
-		std::cout << std::endl;
+	myCat.setIdea(0, "I love fish");
+	myDog.setIdea(0, "I love bones");
 
-		i = 0;
-		while ( i < 5)
-		{
-			std::cout << "This is a " << animal_arr[i]->getType() << std::endl;
-			animal_arr[i]->makeSound();
-			i++;
-		}
+	std::cout << "Cat sound: ";
+	myCat.makeSound();
 
-		std::cout << std::endl;
+	std::cout << "Dog sound: ";
+	myDog.makeSound();
 
-		i = 0;
-		while ( i < 5)
-		{
-			delete animal_arr[i];
-			i++;
-		}
-	}
+	const Animal* animals[2];
+	animals[0] = &myCat;
+	animals[1] = &myDog;
 
-	std::cout << std::endl;
-
-	{
-		std::cout << "\033[33m" << "Deep Copy Test Cat Copy\n"<< "\033[0m";
-		Cat cat;
-		Cat copy_cat(cat);
-		
-		std::cout << std::endl;
-
-		std::cout << "This is idea 10 from cat: " << cat.getIdea(10) << std::endl;
-		cat.setIdea(10, "This is the new idea to paint the moon");
-		std::cout << "This is the new idea 10 from cat: " << cat.getIdea(10) << std::endl;
-
-		std::cout << "This is idea 10 from copy_cat: " << copy_cat.getIdea(10) << std::endl;
-
-		std::cout << std::endl;
-	}
-	
-	std::cout << std::endl;
-
-
-	{
-		std::cout << "\033[33m" << "Deep Copy Test Dog Assignment\n"<< "\033[0m";
-		Dog dog;
-		Dog assignment_dog(dog);
-		std::cout << std::endl;
-		
-		std::cout << "This is idea 10 from dog: " << dog.getIdea(10) << std::endl;
-		dog.setIdea(10, "This is the new idea to paint the moon");
-		std::cout << "This is the new idea 10 from dog: " << dog.getIdea(10) << std::endl;
-		std::cout << std::endl;
-
-		std::cout << "This is idea 10 from assignment_dog before assignment: " << assignment_dog.getIdea(10) << std::endl;
-		assignment_dog = dog;
-		std::cout << "This is idea 10 from assignment_dog after assignment: " << assignment_dog.getIdea(10) << std::endl;
-		std::cout << std::endl;
-
-		assignment_dog.setIdea(10, "Better paint the mars!");
-		std::cout << "This is the new idea 10 from assignment dog: " << assignment_dog.getIdea(10) << std::endl;
-		std::cout << "This is idea 10 from dog: " << dog.getIdea(10) << std::endl;
-
-		std::cout << std::endl;
-	}
-
+	std::cout << "\nPolymorphism test:\n";
+	for (int i = 0; i < 2; ++i)
+		animals[i]->makeSound();
 	return 0;
 }
